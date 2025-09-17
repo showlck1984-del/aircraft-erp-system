@@ -593,11 +593,11 @@ def language_selector():
         
         col_ko, col_en = st.columns(2)
         with col_ko:
-            if st.button("🇰🇷", key="lang_ko", help="한국어", use_container_width=True):
+            if st.button("🇰🇷", key="lang_ko", help="한국어", width='stretch'):
                 set_language('ko')
                 st.rerun()
         with col_en:
-            if st.button("🇺🇸", key="lang_en", help="English", use_container_width=True):
+            if st.button("🇺🇸", key="lang_en", help="English", width='stretch'):
                 set_language('en')
                 st.rerun()
     

@@ -3,10 +3,14 @@ import pandas as pd
 import sqlite3
 from database import create_database, create_directories, create_column_settings_table, create_audit_log_table
 from auth import login, check_login, logout
-from pages.dashboard import main_dashboard
-from pages.aircraft_manager import aircraft_manager
-from pages.column_manager import column_management
-from pages.audit_log import audit_log_page
+import sys
+import os
+sys.path.append(os.path.join(os.path.dirname(__file__), 'pages_backup'))
+
+from dashboard import main_dashboard
+from aircraft_manager import aircraft_manager
+from column_manager import column_management
+from audit_log import audit_log_page
 from utils.language import language_selector, get_text
 
 def main():
@@ -42,10 +46,38 @@ def main():
     # 언어 선택 (우측 상단)
     language_selector()
     
-    # 사이드바에 로그아웃 버튼
+    # 좌측 상단에 로그인 상태 표시
     with st.sidebar:
-        st.markdown("---")
-        logout()
+                # 로그인 상태 표시
+                if 'user' in st.session_state and st.session_state.user:
+                    user_role = st.session_state.user[3]
+                    st.markdown(f"""
+                    <div style="
+                        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+                        padding: 16px;
+                        border-radius: 8px;
+                        margin-bottom: 16px;
+                        border: 1px solid #e0e0e0;
+                        border-left: 4px solid #1f77b4;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+                    ">
+                        <h4 style="margin: 0; color: #1f77b4; font-size: 16px; font-weight: 600;">{st.session_state.user[1]}</h4>
+                        <p style="margin: 4px 0 0 0; color: #666; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">{user_role.upper()}</p>
+                    </div>
+                    """, unsafe_allow_html=True)
+        
+                st.markdown("---")
+                
+                # 네비게이션 메뉴
+                st.markdown("### 네비게이션")
+                
+                # 대시보드로 돌아가기 버튼
+                if st.button("대시보드", key="nav_dashboard", width='stretch'):
+                    st.session_state.current_page = "dashboard"
+                    st.rerun()
+                
+                # 로그아웃 버튼
+                logout()
     
     # 페이지 라우팅
     current_page = st.session_state.get('current_page', 'dashboard')
