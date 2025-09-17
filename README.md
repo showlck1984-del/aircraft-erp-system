@@ -29,5 +29,5 @@ streamlit run main.py
 
 ## 로그인 정보
 
-- 관리자: admin / admin123
-- 사용자: user1 / user123, user2 / user123
+- 관리자: 
+
